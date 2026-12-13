@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b6nhc0k6gn423"]
+
+[sub_resource type="Animation" id="Animation_jnsx0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jxdek"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ah04o"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jnsx0"]
+_data = {
+&"RESET": SubResource("Animation_jnsx0"),
+&"fade_in": SubResource("Animation_jxdek"),
+&"fade_out": SubResource("Animation_ah04o")
+}
+
+[node name="Transition" type="Control" unique_id=320475788]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1959.0
+offset_bottom = 1129.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=577436480]
+layout_mode = 0
+offset_right = 1959.0
+offset_bottom = 1114.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1150245935]
+libraries/ = SubResource("AnimationLibrary_jnsx0")

@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://baqv2t0fddxp6"]
+
+[ext_resource type="Script" uid="uid://o18mnveeg023" path="res://Scripts/end_of_level.gd" id="1_rx3lv"]
+[ext_resource type="PackedScene" uid="uid://b6nhc0k6gn423" path="res://Scenes/transition.tscn" id="2_0xhxs"]
+[ext_resource type="Texture2D" uid="uid://cgntp5hft28uc" path="res://Assets/UI/button.png" id="3_h7st4"]
+[ext_resource type="Texture2D" uid="uid://0g0ysgb7ethj" path="res://Assets/UI/button_hover.png" id="4_kb07d"]
+[ext_resource type="Texture2D" uid="uid://br1ds7pn7dy7q" path="res://Other/Menu.png" id="5_kb07d"]
+[ext_resource type="Texture2D" uid="uid://dmcg5l7so4vfs" path="res://spritesheet.png" id="6_wgvxd"]
+
+[sub_resource type="Animation" id="Animation_wgvxd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spritesheet:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spritesheet:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spritesheet:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t7tg3"]
+resource_name = "stand_up"
+length = 2.916675086923689
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spritesheet:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Spritesheet:vframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spritesheet:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08333331, 0.16666663, 0.24999988, 0.33333337, 0.41666663, 0.49999988, 0.5833334, 0.6666666, 0.7499999, 0.8333333, 0.91666657, 1, 1.0833333, 1.1666665, 1.25, 1.3333333, 1.4166665, 1.5, 1.5833333, 1.6666665, 1.75, 1.8333333, 1.9166666, 2, 2.0833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 28, 27, 34]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w0jkc"]
+_data = {
+&"RESET": SubResource("Animation_wgvxd"),
+&"stand_up": SubResource("Animation_t7tg3")
+}
+
+[node name="end_of_level" type="Node2D" unique_id=1645110997]
+script = ExtResource("1_rx3lv")
+
+[node name="Menu2" type="Sprite2D" parent="." unique_id=1650385215]
+position = Vector2(960, 540)
+texture = ExtResource("5_kb07d")
+
+[node name="Time" type="Label" parent="." unique_id=1905511553]
+offset_left = 695.0
+offset_top = 158.0
+offset_right = 775.0
+offset_bottom = 174.0
+text = "Time:"
+
+[node name="Minute" type="Label" parent="Time" unique_id=1970235195]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 2.0
+offset_right = 130.0
+offset_bottom = 42.0
+text = "dfg"
+horizontal_alignment = 2
+
+[node name="Second" type="Label" parent="Time" unique_id=2146100849]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 2.0
+offset_right = 180.0
+offset_bottom = 42.0
+text = "dfg"
+horizontal_alignment = 2
+
+[node name="MilliSecond" type="Label" parent="Time" unique_id=1760205937]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 2.0
+offset_right = 230.0
+offset_bottom = 42.0
+text = "dfg"
+horizontal_alignment = 2
+
+[node name="Deaths" type="Label" parent="." unique_id=119044155]
+offset_left = 696.0
+offset_top = 207.485
+offset_right = 808.0
+offset_bottom = 223.48502
+text = "Deaths:"
+
+[node name="count" type="Label" parent="Deaths" unique_id=6886225]
+layout_mode = 0
+offset_left = 109.0
+offset_right = 173.0
+offset_bottom = 16.0
+text = "1000"
+
+[node name="KillCount" type="Label" parent="." unique_id=1039765465]
+offset_left = 696.0
+offset_top = 184.0
+offset_right = 936.0
+offset_bottom = 200.0
+text = "Enemies killed:"
+
+[node name="count" type="Label" parent="KillCount" unique_id=886013130]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 1.0
+offset_right = 299.0
+offset_bottom = 17.0
+text = "1000"
+horizontal_alignment = 2
+
+[node name="total" type="Label" parent="KillCount" unique_id=1550142207]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 1.0
+offset_right = 362.0
+offset_bottom = 17.0
+text = "1000"
+
+[node name="Comment" type="Label" parent="." unique_id=1897977851]
+texture_filter = 3
+offset_left = 340.0
+offset_top = 298.0
+offset_right = 1524.0
+offset_bottom = 412.0
+text = "Hey! Dev of the game here!
+thanks for playing my jam entry, hope you liked it. It's still a bit rough
+around the edges and the level design is not that good, but I had to do
+everything by myself!
+Also, try to beat MY time: 01:27:079"
+visible_characters = 0
+visible_characters_behavior = 3
+visible_ratio = 0.0
+
+[node name="Menu" type="TextureButton" parent="." unique_id=1926804342]
+visible = false
+offset_left = 736.0
+offset_top = 807.0
+offset_right = 1366.0
+offset_bottom = 1107.0
+scale = Vector2(0.6, 0.6)
+disabled = true
+texture_normal = ExtResource("3_h7st4")
+texture_hover = ExtResource("4_kb07d")
+
+[node name="Label2" type="Label" parent="Menu" unique_id=217948541]
+layout_mode = 0
+offset_left = 246.66669
+offset_top = 136.66669
+offset_right = 314.5238
+offset_bottom = 171.66669
+scale = Vector2(2, 2)
+text = "Menu
+"
+
+[node name="Spritesheet" type="Sprite2D" parent="." unique_id=77207816]
+position = Vector2(1406, 570)
+texture = ExtResource("6_wgvxd")
+hframes = 4
+vframes = 9
+
+[node name="Transition" parent="." unique_id=320475788 instance=ExtResource("2_0xhxs")]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1335461282]
+libraries/ = SubResource("AnimationLibrary_w0jkc")
+
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

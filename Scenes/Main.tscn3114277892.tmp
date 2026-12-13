@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://3dvi024s2mse"]
+
+[ext_resource type="PackedScene" uid="uid://i26b5arecg2k" path="res://Scenes/Player.tscn" id="1_r150o"]
+[ext_resource type="Script" uid="uid://dtlhsgqppx3ft" path="res://Scripts/world.gd" id="1_v1gob"]
+[ext_resource type="Script" uid="uid://db0opmpg1twof" path="res://Scripts/player_camera.gd" id="2_idj7w"]
+[ext_resource type="PackedScene" uid="uid://ckjf7dtb5oysd" path="res://Assets/ground.fbx" id="3_kln2b"]
+[ext_resource type="PackedScene" uid="uid://dje5k1x2djh53" path="res://Scenes/GUI.tscn" id="3_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://c2jq7w3ftmuen" path="res://Scenes/teapot.tscn" id="4_pbw6q"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_idj7w"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_kln2b"]
+sky_material = SubResource("ProceduralSkyMaterial_idj7w")
+
+[sub_resource type="Environment" id="Environment_rgh2o"]
+background_mode = 2
+sky = SubResource("Sky_kln2b")
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_pbw6q"]
+
+[node name="Node3D" type="Node3D" unique_id=128532979 node_paths=PackedStringArray("teapots")]
+script = ExtResource("1_v1gob")
+teapots = NodePath("Teapots")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=38002393]
+environment = SubResource("Environment_rgh2o")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=88383]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Deathzone" type="Area3D" parent="." unique_id=570670134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deathzone" unique_id=1785793450]
+shape = SubResource("WorldBoundaryShape3D_pbw6q")
+
+[node name="Teapots" type="Node" parent="." unique_id=1604910369]
+
+[node name="Area3D" parent="Teapots" unique_id=1680511070 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26371694, -2.6010206)
+
+[node name="Area3D2" parent="Teapots" unique_id=1901161718 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1734493, 0.26371694, -2.6010206)
+
+[node name="Area3D3" parent="Teapots" unique_id=1972245217 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1734493, 0.26371694, -6.5591354)
+
+[node name="Area3D4" parent="Teapots" unique_id=1712217031 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1734493, 0.26371694, -11.991052)
+
+[node name="Area3D5" parent="Teapots" unique_id=1117361918 instance=ExtResource("4_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1734493, 0.26371694, -17.641283)
+
+[node name="Player" parent="." unique_id=319150208 node_paths=PackedStringArray("camera") instance=ExtResource("1_r150o")]
+camera = NodePath("../Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2135400501 node_paths=PackedStringArray("player")]
+transform = Transform3D(-1, -4.371139e-08, 7.5710346e-08, 0, 0.8660254, 0.5, -8.742278e-08, 0.5, -0.8660254, 0, 5, -6)
+script = ExtResource("2_idj7w")
+player = NodePath("../Player")
+offset_xzy = Vector3(0, 5, -6)
+speed = 20.0
+
+[node name="GUI" parent="Camera3D" unique_id=1360349509 node_paths=PackedStringArray("player") instance=ExtResource("3_rgh2o")]
+player = NodePath("../../Player")
+
+[node name="ground" parent="." unique_id=560654430 instance=ExtResource("3_kln2b")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1, 0)
+
+[connection signal="body_entered" from="Deathzone" to="." method="_on_area_3d_3_body_entered"]
+[connection signal="respawn" from="Player" to="." method="_on_player_respawn"]

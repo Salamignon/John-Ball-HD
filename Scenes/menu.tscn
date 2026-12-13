@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cjqm08xgwve8r"]
+
+[ext_resource type="Texture2D" uid="uid://br1ds7pn7dy7q" path="res://Other/Menu.png" id="1_1rerr"]
+[ext_resource type="Script" uid="uid://cltf58xjpb1un" path="res://Scripts/menu.gd" id="1_cayip"]
+[ext_resource type="Texture2D" uid="uid://dhrdrbhehp22j" path="res://Other/Title.png" id="2_xhh6f"]
+[ext_resource type="Texture2D" uid="uid://cgntp5hft28uc" path="res://Assets/UI/button.png" id="4_6swd7"]
+[ext_resource type="Texture2D" uid="uid://rxp02qmvxrk3" path="res://Assets/UI/Level_button.png" id="4_158mb"]
+[ext_resource type="Texture2D" uid="uid://0g0ysgb7ethj" path="res://Assets/UI/button_hover.png" id="5_7qvly"]
+[ext_resource type="Texture2D" uid="uid://vw6do0tvgc4w" path="res://Assets/UI/Level_button_hover.png" id="5_wwsa2"]
+[ext_resource type="AudioStream" uid="uid://buj7qk1t3ledg" path="res://Sounds/Night_ambience.mp3" id="6_jsrd8"]
+[ext_resource type="PackedScene" uid="uid://b6nhc0k6gn423" path="res://Scenes/transition.tscn" id="7_wbdvm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cayip"]
+line_spacing = 50.0
+
+[node name="Menu" type="Node2D" unique_id=691547907]
+script = ExtResource("1_cayip")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=759224963]
+position = Vector2(960, 540)
+texture = ExtResource("1_1rerr")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=858152613]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(950.00006, 200.00002)
+scale = Vector2(1.4633334, 1.4633334)
+texture = ExtResource("2_xhh6f")
+
+[node name="Quit" type="TextureButton" parent="." unique_id=743810429]
+offset_left = 729.0
+offset_top = 741.0
+offset_right = 1359.0
+offset_bottom = 1041.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("4_6swd7")
+texture_hover = ExtResource("5_7qvly")
+
+[node name="Label2" type="Label" parent="Quit" unique_id=153386810]
+layout_mode = 0
+offset_left = 246.66669
+offset_top = 136.66669
+offset_right = 314.5238
+offset_bottom = 171.66669
+scale = Vector2(2, 2)
+text = "Quit
+"
+
+[node name="Play" type="TextureButton" parent="." unique_id=713563719]
+offset_left = 529.0
+offset_top = 498.0
+offset_right = 1159.0
+offset_bottom = 798.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("4_158mb")
+texture_hover = ExtResource("5_wwsa2")
+
+[node name="Label2" type="Label" parent="Play" unique_id=380158242]
+layout_mode = 0
+offset_left = 123.333374
+offset_top = 54.99991
+offset_right = 395.33337
+offset_bottom = 89.99991
+scale = Vector2(2, 2)
+text = "Premiere
+"
+
+[node name="Level2" type="TextureButton" parent="." unique_id=619557743]
+offset_left = 929.0
+offset_top = 498.0
+offset_right = 1559.0
+offset_bottom = 798.0
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("4_158mb")
+texture_hover = ExtResource("5_wwsa2")
+
+[node name="Label2" type="Label" parent="Level2" unique_id=89325925]
+layout_mode = 0
+offset_left = 119.99988
+offset_top = 56.666595
+offset_right = 455.99988
+offset_bottom = 91.666595
+scale = Vector2(2, 2)
+text = "Act 2
+"
+
+[node name="Label" type="Label" parent="." unique_id=1513538889]
+texture_filter = 3
+offset_left = 533.99994
+offset_top = 343.0
+offset_right = 1110.0
+offset_bottom = 467.0
+scale = Vector2(1.4, 1.4)
+text = "After quite a bit of travelling;
+Our little marble found something;
+Another world, froze in a burning cold night;
+So get ready, for a spectacular sight;"
+label_settings = SubResource("LabelSettings_cayip")
+visible_characters = 0
+visible_characters_behavior = 3
+visible_ratio = 0.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1808380299]
+stream = ExtResource("6_jsrd8")
+volume_db = 2.0
+autoplay = true
+
+[node name="Transition" parent="." unique_id=320475788 instance=ExtResource("7_wbdvm")]
+visible = false
+
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Level2" to="." method="_on_level_2_pressed"]

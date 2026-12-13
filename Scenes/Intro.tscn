@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dcb58hqtclxvw"]
+
+[ext_resource type="Texture2D" uid="uid://dnbyofusgnbh8" path="res://salamignon.png" id="1_3edat"]
+[ext_resource type="Script" uid="uid://bken0vsuj827e" path="res://Scripts/Intro.gd" id="1_rrrc0"]
+
+[sub_resource type="Animation" id="Animation_jnsx0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jxdek"]
+resource_name = "fade_in"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ah04o"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jnsx0"]
+_data = {
+&"RESET": SubResource("Animation_jnsx0"),
+&"fade_in": SubResource("Animation_jxdek"),
+&"fade_out": SubResource("Animation_ah04o")
+}
+
+[node name="Intro" type="Node2D" unique_id=2109496867]
+script = ExtResource("1_rrrc0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=879809592]
+offset_right = 1936.0
+offset_bottom = 1105.0
+color = Color(0, 0, 0, 1)
+
+[node name="Salamignon" type="Sprite2D" parent="." unique_id=493309776]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
+texture = ExtResource("1_3edat")
+
+[node name="Label" type="Label" parent="Salamignon" unique_id=1324643970]
+texture_filter = 3
+offset_left = -217.0
+offset_top = -191.0
+offset_right = -73.0
+offset_bottom = -175.0
+scale = Vector2(3, 3)
+text = "A game by"
+
+[node name="Label2" type="Label" parent="Salamignon" unique_id=963843354]
+texture_filter = 3
+offset_left = -228.0
+offset_top = 149.0
+offset_right = -68.0
+offset_bottom = 165.0
+scale = Vector2(3, 3)
+text = "Salamignon"
+
+[node name="Transition" type="Control" parent="." unique_id=320475788]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1959.0
+offset_bottom = 1129.0
+
+[node name="ColorRect" type="ColorRect" parent="Transition" unique_id=577436480]
+layout_mode = 0
+offset_right = 1959.0
+offset_bottom = 1114.0
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=1150245935]
+libraries/ = SubResource("AnimationLibrary_jnsx0")
+
+[connection signal="animation_finished" from="Transition/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

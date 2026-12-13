@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bgnkq2qgyrsol"]
+
+[ext_resource type="Script" uid="uid://bfb6ndqocb632" path="res://Scripts/crank_interface.gd" id="1_kqajn"]
+[ext_resource type="Texture2D" uid="uid://cnj1hjhbwmchd" path="res://Assets/UI/crank_background.png" id="2_qhg2r"]
+[ext_resource type="Texture2D" uid="uid://ch47pjvhiy7cc" path="res://Assets/UI/crank.png" id="2_vuaa4"]
+
+[node name="Control" type="Control" unique_id=798189497]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_kqajn")
+
+[node name="CrankBackground" type="Sprite2D" parent="." unique_id=683875322]
+modulate = Color(1, 1, 1, 0.15294118)
+position = Vector2(960, 540)
+scale = Vector2(0.484375, 0.4888889)
+texture = ExtResource("2_qhg2r")
+
+[node name="crank" type="Sprite2D" parent="." unique_id=2012219585]
+texture_filter = 3
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_vuaa4")
+
+[node name="speed" type="Button" parent="." unique_id=375839298]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 283.0
+offset_right = 1085.9995
+offset_bottom = 407.0
+text = "Speed
+"
+
+[node name="jump" type="Button" parent="." unique_id=922615610]
+layout_mode = 0
+offset_left = 1117.0
+offset_top = 479.0
+offset_right = 1372.9995
+offset_bottom = 603.0
+text = "Jump Strength
+
+"
+
+[node name="dash" type="Button" parent="." unique_id=2017116108]
+layout_mode = 0
+offset_left = 833.0
+offset_top = 658.0
+offset_right = 1088.9995
+offset_bottom = 782.0
+text = "Dash
+"
+
+[node name="slam" type="Button" parent="." unique_id=1179232012]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 477.0
+offset_right = 817.9995
+offset_bottom = 601.0
+text = "Slam
+"
